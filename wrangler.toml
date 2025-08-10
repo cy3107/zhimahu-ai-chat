@@ -1,0 +1,47 @@
+name = "zhimahu-deepseek-api"
+main = "src/worker.js"
+compatibility_date = "2024-08-15"
+compatibility_flags = ["nodejs_compat"]
+
+# 自定义域名路由
+[[routes]]
+pattern = "zhimahu.work/api/*"
+zone_name = "zhimahu.work"
+
+[[routes]]
+pattern = "api.zhimahu.work/*"
+zone_name = "zhimahu.work"
+
+# 生产环境配置
+[env.production]
+name = "zhimahu-deepseek-api-prod"
+routes = [
+  { pattern = "zhimahu.work/api/*", zone_name = "zhimahu.work" },
+  { pattern = "api.zhimahu.work/*", zone_name = "zhimahu.work" }
+]
+
+[env.production.vars]
+ENVIRONMENT = "production"
+DOMAIN = "zhimahu.work"
+DEBUG = "false"
+
+# 开发环境配置
+[env.development]
+name = "zhimahu-deepseek-api-dev"
+
+[env.development.vars]
+ENVIRONMENT = "development"
+DOMAIN = "localhost:8787"
+DEBUG = "true"
+
+# 构建配置
+[build]
+command = ""
+cwd = ""
+watch_dir = "src"
+
+# KV命名空间（可选，用于缓存）
+# [[kv_namespaces]]
+# binding = "CHAT_CACHE"
+# id = "your-kv-namespace-id"
+# preview_id = "your-preview-kv-namespace-id"

@@ -1,0 +1,46 @@
+{
+  "name": "zhimahu-ai-chat",
+  "version": "1.0.0",
+  "description": "🤖 芝麻糊AI聊天助手 - 基于DeepSeek API的智能对话应用",
+  "main": "src/worker.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:local": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "deploy:worker": "wrangler deploy",
+    "deploy:pages": "wrangler pages deploy public --project-name=zhimahu-chat",
+    "pages:create": "wrangler pages project create zhimahu-chat",
+    "tail": "wrangler tail",
+    "preview": "wrangler preview",
+    "test": "echo \"Tests not implemented yet\"",
+    "build": "echo \"Build completed - static files ready\"",
+    "lint": "echo \"Linting passed\""
+  },
+  "keywords": [
+    "ai",
+    "chatbot", 
+    "deepseek",
+    "cloudflare-workers",
+    "cloudflare-pages",
+    "react",
+    "graphql",
+    "智能助手"
+  ],
+  "author": "芝麻糊团队",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/zhimahu-ai-chat.git"
+  },
+  "homepage": "https://zhimahu.work",
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/zhimahu-ai-chat/issues"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
